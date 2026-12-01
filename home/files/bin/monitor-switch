@@ -30,12 +30,15 @@ apply() {
         current="work"
         scale="1.15"
         kitty_font="12"
+    # lenovo carbon x1
     elif echo "$monitor_info" | grep -q "ATNA40YK01"; then
-        # falcon's 14" 2880x1800 panel: 1.2 is too small to read on it. The
-        # panel's EDID is there with an external monitor attached too, so this
-        # must stay after the external ones.
         current="builtin"
         scale="1.3"
+        kitty_font="14"
+    # framework pro
+    elif echo "$monitor_info" | grep -q "MND508ZB1-1"; then
+        current="builtin"
+        scale="1.4"
         kitty_font="14"
     else
         current="builtin"
