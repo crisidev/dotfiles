@@ -15,6 +15,7 @@
     ../programs/gh.nix
     ../programs/ghostty.nix
     ../programs/gnome.nix
+    ../programs/touchpad-scroll.nix
     ../programs/gpg.nix
     ../programs/k9s.nix
     ../programs/kitty.nix

@@ -217,8 +217,8 @@ let
     src = pkgs.fetchFromGitHub {
       owner = "crisidev";
       repo = "pop-shell";
-      rev = "a3ce444d667f5b67c6ac906d71fe83d70b0ed1d5";
-      hash = "sha256-9SndZgkqG5UvGD9DfmDBxZaFoQ4M0Um7WKw+rjsDc4k=";
+      rev = "6faa7d4a54b3434f4c61f0fcf574596d1a6e674d";
+      hash = "sha256-i4RDYT7R8Q0tII4PzYt+rT1jfOytFXZw2Dm4LWntsVA=";
     };
     patches = [ ];
     # nixpkgs chmods the launcher's scripts; the fork dropped the launcher.
@@ -595,13 +595,22 @@ let
   };
 
   # Start a system-flatpak app at login with the very launcher the dash uses:
-  # an out-of-store symlink to its flatpak export, so it tracks the app's own
-  # .desktop across flatpak updates. pop-shell's workspace-rules then place it
-  # on its workspace (workspaceRules).
-  flatpakAutostart = app: {
-    "autostart/${app}.desktop".source =
-      config.lib.file.mkOutOfStoreSymlink "/var/lib/flatpak/exports/share/applications/${app}.desktop";
-  };
+  # our own in ~/.local/share/applications when there is one (such as those
+  # adding Electron flags), otherwise an out-of-store symlink to its flatpak
+  # export, so it tracks the app's own .desktop across flatpak updates.
+  # pop-shell's workspace-rules then place it on its workspace (workspaceRules).
+  flatpakAutostart =
+    app:
+    let
+      own = "applications/${app}.desktop";
+    in
+    {
+      "autostart/${app}.desktop".source =
+        if config.xdg.dataFile ? ${own} then
+          config.xdg.dataFile.${own}.source
+        else
+          config.lib.file.mkOutOfStoreSymlink "/var/lib/flatpak/exports/share/applications/${app}.desktop";
+    };
 in
 {
   options.gnome.popShell = {
