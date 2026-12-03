@@ -213,12 +213,12 @@ let
     # Testing a local checkout: point src at it, e.g.
     #   src = builtins.path { path = /home/<user>/.config/pop-shell; name = "pop-shell"; };
     # (needs --impure, which ./home-manager already passes).
-    version = "1.2.0-crisidev-2026-12-02";
+    version = "1.2.0-crisidev-2026-12-03";
     src = pkgs.fetchFromGitHub {
       owner = "crisidev";
       repo = "pop-shell";
-      rev = "6faa7d4a54b3434f4c61f0fcf574596d1a6e674d";
-      hash = "sha256-i4RDYT7R8Q0tII4PzYt+rT1jfOytFXZw2Dm4LWntsVA=";
+      rev = "3efda798c22e67e109d921b59f2158c171315d64";
+      hash = "sha256-sTELbifreEZVhFF8IMw9ZRC26MQCRnjNohGqZDZufo4=";
     };
     patches = [ ];
     # nixpkgs chmods the launcher's scripts; the fork dropped the launcher.

@@ -30,6 +30,11 @@ apply() {
         current="work"
         scale="1.15"
         kitty_font="12"
+    # 32" 4K Dells: P3225QE and P3223QE
+    elif echo "$monitor_info" | grep -qE "DELL P322[35]QE"; then
+        current="work"
+        scale="1.1"
+        kitty_font="12"
     # lenovo carbon x1
     elif echo "$monitor_info" | grep -q "ATNA40YK01"; then
         current="builtin"
