@@ -21,12 +21,9 @@ in
       source = claudeDir + "/STYLE.md";
       force = true;
     };
-    # Claude Code writes to settings.json (/model, /config, plugins, permission
-    # grants), so link it to the repo copy instead of a read-only store path.
-    "${configDir}/settings.json" = {
-      source = config.lib.file.mkOutOfStoreSymlink "${repoClaudeDir}/settings.json";
-      force = true;
-    };
+    # settings.json is deliberately unmanaged: Claude Code rewrites it
+    # (/model, /config, plugins, permission grants, auto-mode environment)
+    # and replaces any symlink with a regular file when it does.
   };
 
   # Linked to the repo copy too: claude-powerline reloads its config on change,

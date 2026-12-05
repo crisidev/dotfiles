@@ -42,7 +42,7 @@
       type = lib.types.str;
       default = "${lib.removeSuffix "/" config.home.homeDirectory}/.homesick/repos/dotfiles";
       description = ''
-        Checkout of this repo. Out-of-store symlinks (claude settings) and the
+        Checkout of this repo. Out-of-store symlinks (claude-powerline config) and the
         `home-manager` alias point here, so they must follow the clone when it
         lives elsewhere (e.g. imported by another flake).
       '';
