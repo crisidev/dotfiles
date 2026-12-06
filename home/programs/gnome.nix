@@ -213,12 +213,12 @@ let
     # Testing a local checkout: point src at it, e.g.
     #   src = builtins.path { path = /home/<user>/.config/pop-shell; name = "pop-shell"; };
     # (needs --impure, which ./home-manager already passes).
-    version = "1.2.0-crisidev-2026-12-04";
+    version = "1.2.0-crisidev-2026-12-06";
     src = pkgs.fetchFromGitHub {
       owner = "crisidev";
       repo = "pop-shell";
-      rev = "5aa508f8ce5fb90412a5583442f5dbdc06ea482c";
-      hash = "sha256-bi5c2JyDRnE0OXI+Yy7DkY01EHFPHk/1brYiM7YXwmM=";
+      rev = "aac0e2721b070a6e1e990c058a2573d9d6d3b3c8";
+      hash = "sha256-SkLh6yRcV9neF2TCNGtbhUunth/WhSnqTrEh0qeFYIQ=";
     };
     patches = [ ];
     # nixpkgs chmods the launcher's scripts; the fork dropped the launcher.
@@ -243,7 +243,6 @@ let
       '';
     }))
     notifications-alert-on-user-menu
-    popShell
     top-bar-organizer
     user-themes
   ];
@@ -254,6 +253,7 @@ let
   # Extensions built or patched in nix, linked into ~/.local/share (the rest
   # are installed by hand); see enabled-extensions.
   nixExtensions = [
+    popShell
     astraMonitor
     workspacesByOpenApps
     clockPadRemover
