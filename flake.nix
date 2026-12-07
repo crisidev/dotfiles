@@ -27,11 +27,13 @@
       system = "x86_64-linux";
       pkgs = import nixpkgs { inherit system; };
 
-      # Servers: plain nixpkgs, no falcon-specific inputs leaked in
+      # Servers: plain nixpkgs, no falcon-specific inputs leaked in. common.nix
+      # still needs `inputs.nixpkgs` for nix.nixPath/nix.registry.
       mkServer =
         modules:
         home-manager.lib.homeManagerConfiguration {
           inherit pkgs modules;
+          extraSpecialArgs.inputs = { inherit nixpkgs; };
         };
 
       # Falcon: nixGL + mash overlays, full inputs for flake packages
@@ -64,7 +66,8 @@
 
       # Reusable from other flakes (e.g. a private work config) without them
       # living in this repo: import a module and set `identity`/`dotfiles.repoDir`
-      # on top. They expect nixgl's overlay in pkgs (see `overlays.default`).
+      # on top. They expect nixgl's overlay in pkgs (see `overlays.default`) and
+      # `inputs` (at least `inputs.nixpkgs`) in extraSpecialArgs.
       homeModules = {
         common = ./home/common.nix;
         workstation = ./home/profiles/workstation.nix;

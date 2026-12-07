@@ -1,4 +1,4 @@
-{ pkgs, ... }:
+{ inputs, pkgs, ... }:
 {
   imports = [
     ./options.nix
@@ -29,6 +29,16 @@
   nixpkgs.config = {
     allowUnfree = true;
     allowUnfreePredicate = _: true;
+  };
+
+  # Flakes-only setup with no channels (and use-xdg-base-directories, so no
+  # ~/.nix-defexpr): point both `<nixpkgs>` (legacy nix-shell -p, nix-build)
+  # and the `nixpkgs` registry entry (nix shell nixpkgs#foo) at the nixpkgs
+  # revision this config is built from, so they agree and nothing re-fetches
+  # nixpkgs-unstable from GitHub. Neither option needs `nix.package`.
+  nix = {
+    nixPath = [ "nixpkgs=${inputs.nixpkgs}" ];
+    registry.nixpkgs.flake = inputs.nixpkgs;
   };
 
   home = {
