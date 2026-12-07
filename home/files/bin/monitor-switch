@@ -51,7 +51,10 @@ apply() {
         kitty_font="14"
     fi
 
-    [ "$force" != "force" ] && [ "$current" = "$prev" ] && return
+    if [ "$force" != "force" ] && [ "$current" = "$prev" ]; then
+        echo "Monitors changed, still on ${current} monitor"
+        return
+    fi
 
     echo "Detected ${current} monitor, setting text scaling to ${scale}"
     gsettings set org.gnome.desktop.interface text-scaling-factor "$scale"
@@ -72,13 +75,19 @@ apply
 
 # Mutter emits MonitorsChanged on every display change (several per hotplug),
 # next to unrelated property changes (backlight) that are filtered out. Wait
-# for a quiet second before re-checking, then apply only if the setup changed.
-# If the monitor exits (the shell restarted), check again and reconnect.
+# until MonitorsChanged has been quiet for a second or two (5 s at most), then
+# apply only if the setup changed. Other signals don't extend the wait, so a
+# stream of them can't hold the check off. If the monitor exits (the shell
+# restarted), check again and reconnect.
 while true; do
     # Process substitution keeps the loop (and $prev) in this shell.
     while read -r line; do
         [[ "$line" == *".MonitorsChanged "* ]] || continue
-        while read -r -t 1 _; do :; done
+        quiet=$((SECONDS + 2)) deadline=$((SECONDS + 5))
+        while ((SECONDS < quiet && SECONDS < deadline)); do
+            read -r -t 1 line || continue
+            [[ "$line" == *".MonitorsChanged "* ]] && quiet=$((SECONDS + 2))
+        done
         apply
     done < <(gdbus monitor --session --dest org.gnome.Mutter.DisplayConfig \
         --object-path /org/gnome/Mutter/DisplayConfig 2>/dev/null)
