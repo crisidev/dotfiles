@@ -1,5 +1,5 @@
 # Tokyo Night Storm — the one palette every themed module reads (GTK/Shell
-# recolour, Qt, flatpak Firefox, GNOME extensions, starship, btop/k9s/zathura).
+# recolour, Qt, flatpak Firefox, GNOME extensions, starship, btop/zathura).
 # Plain function (not a module) so host-agnostic modules like starship.nix can
 # import it too. Names follow folke/tokyonight.nvim's storm palette.
 { lib }:
