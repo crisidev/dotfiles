@@ -217,8 +217,8 @@ let
     src = pkgs.fetchFromGitHub {
       owner = "crisidev";
       repo = "pop-shell";
-      rev = "cfb732dc8c0c5f5c8c6f8c4061f67fffdf5b1c4d";
-      hash = "sha256-VXltt2iBd86ykxE0BdZPRWChBBziHpPJzFwSpA8LMjE=";
+      rev = "101fc2f769edaf8b4cbdab7a9b7f24742c17aca8";
+      hash = "sha256-m7oZZoopqpqO3iPDwiNjPdjCMg5ktEizZDMyJ6WEWsg=";
     };
     patches = [ ];
     # nixpkgs chmods the launcher's scripts; the fork dropped the launcher.
